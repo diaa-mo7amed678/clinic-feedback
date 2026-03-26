@@ -1,0 +1,127 @@
+body {
+    background: url('Diaa.jpg.jpeg') no-repeat center top;
+    background-size: cover;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 200vh; 
+    overflow-x: hidden;
+}
+
+.main-wrapper {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    z-index: 10;
+}
+
+/* هنكشة الاسم ونبض النور */
+header h1 {
+    color: #ffffff;
+    font-size: 2.2rem; 
+    margin: 0;
+    white-space: nowrap;
+    font-weight: 700;
+    text-shadow: 0 0 15px rgba(255,255,255,0.6), 0 0 30px rgba(0, 180, 219, 0.5);
+    animation: glowText 2s ease-in-out infinite alternate, 
+               floatText 3s ease-in-out infinite, 
+               moveHeader linear forwards;
+    animation-timeline: none, none, scroll();
+}
+
+@keyframes glowText {
+    from { text-shadow: 0 0 10px rgba(255,255,255,0.4); }
+    to { text-shadow: 0 0 25px rgba(255,255,255,0.8), 0 0 35px #00b4db; }
+}
+
+@keyframes floatText {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes moveHeader {
+    to { transform: translateX(-25%) scale(0.8); opacity: 0.9; }
+}
+
+header p {
+    color: #ffffff;
+    margin-bottom: 25px;
+    text-shadow: 1px 1px 10px rgba(0,0,0,0.6);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.05); 
+    backdrop-filter: blur(10px); 
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2); 
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+/* النجوم المضيئة */
+.stars {
+    direction: ltr;
+    font-size: 50px;
+    margin: 20px 0;
+}
+
+.stars span {
+    color: rgba(255, 255, 255, 0.3); 
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+/* الوهج الأصفر عند الضغط */
+.stars span.active {
+    color: #f1c40f !important; 
+    text-shadow: 0 0 20px #f1c40f, 0 0 40px rgba(241, 196, 15, 0.7) !important;
+    transform: scale(1.2);
+}
+
+.stars span:hover {
+    transform: scale(1.3) rotate(10deg);
+    color: #f1c40f;
+}
+
+textarea {
+    width: 100%;
+    height: 110px;
+    background: rgba(255, 255, 255, 0.1); 
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+    color: #ffffff; 
+    outline: none;
+}
+
+/* زرار الإرسال النيون */
+button {
+    background: linear-gradient(135deg, #00b4db, #0083b0);
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 50px;
+    font-size: 1.25rem;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.4s ease;
+    box-shadow: 0 0 15px rgba(0, 180, 219, 0.4);
+}
+
+button:hover {
+    box-shadow: 0 0 25px #00b4db, 0 0 50px rgba(0, 180, 219, 0.6);
+    transform: translateY(-2px);
+}
+
+/* أيقونة النجاح */
+.check-icon { font-size: 60px; color: #00ff88; text-shadow: 0 0 20px #00ff88; margin-bottom: 15px; }
